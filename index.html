@@ -1,1 +1,59 @@
 
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一森攝影</title>
+    <!-- 添加基本樣式或外部CSS -->
+    <style>
+        /* 原有樣式省略，保持不變 */
+    </style>
+</head>
+<body>
+    <!-- 原有HTML結構保持，僅修改聯絡表單部分 -->
+    <section id="contact">
+        <h2>聯絡我</h2>
+        <p>留下你的需求，我會盡快回覆。</p>
+        <form id="contact-form">
+            <input type="text" id="name" placeholder="你的名字" required>
+            <input type="email" id="email" placeholder="你的 email" required>
+            <textarea id="message" placeholder="你的訊息" required></textarea>
+            <button type="submit">送出訊息</button>
+            <button type="reset">重新填寫</button>
+        </form>
+    </section>
+
+    <!-- 添加JavaScript處理表單提交 -->
+    <script>
+        const SUPABASE_URL = 'https://your-project-id.supabase.co'; // 替換為你的Supabase URL
+        const SUPABASE_KEY = 'your-anon-key'; // 替換為你的anon key
+
+        const form = document.getElementById('contact-form');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            const response = await fetch(`${SUPABASE_URL}/rest/v1/contacts`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': SUPABASE_KEY,
+                    'Authorization': `Bearer ${SUPABASE_KEY}`
+                },
+                body: JSON.stringify({ name, email, message })
+            });
+
+            if (response.ok) {
+                alert('訊息已送出！');
+                form.reset();
+            } else {
+                alert('送出失敗，請重試。');
+            }
+        });
+    </script>
+    <!-- 原有其他腳本或結構 -->
+</body>
+</html>
